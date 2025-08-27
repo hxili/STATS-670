@@ -1,0 +1,42 @@
+---
+title: "In-class 8/26/25"
+author: "EDA"
+date: "2025-08-26"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Powerball simulation
+
+```{r}
+powerSum <- function(){
+  return(sum(sample(69, 5)) + sample(26, 1))
+}
+```
+
+```{r}
+simSums <- replicate(10000, powerSum())
+```
+
+```{r}
+hist(simSums)
+abline(v = 106, col = "orange")
+```
+
+How often should we get a result of 106 or less as the sum of our Powerball draw?
+
+```{r}
+mean(simSums <= 106)
+```
+
+
+
+
+
+
+

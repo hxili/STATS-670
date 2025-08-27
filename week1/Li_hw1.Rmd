@@ -1,0 +1,79 @@
+---
+title: "Homework 1"
+author: "Hongxi Li"
+date: "8/26/2025"
+---
+
+```{r setup, include=FALSE} 
+knitr::opts_chunk$set(warning = FALSE, message = FALSE) 
+```
+
+
+```{r}
+library(tidyverse)
+```
+
+
+## Question 2
+
+### (a)
+```{r}
+pacers25 <- read.csv("pacers25.csv", header = TRUE)
+ft_in_list <- strsplit(pacers25$Ht, split = "-")
+
+pacers25$Ht <- sapply(ft_in_list, function(x) 12 * as.numeric(x[1]) + as.numeric(x[2]))
+
+
+
+ggplot(pacers25, aes(x = Ht, y=Player)) +
+  geom_dotplot()
+```
+
+
+### (b)
+
+```{r}
+pacers25$Pos <- factor(pacers25$Pos, levels = c("PG", "SG", "SF", "PF", "C"))
+pacers25$Player <- factor(pacers25$Player, levels = pacers25$Player[order(pacers25$Pos)])
+
+ggplot(pacers25, aes(x = Ht, y=Player, fill = Pos)) +
+  geom_dotplot()
+```
+
+### (c)
+
+```{r}
+ggplot(pacers25, aes(x = Ht, y=Player, fill = Pos)) +
+  geom_dotplot() +
+  scale_fill_brewer(palette = "Set2")
+```
+
+
+
+### (d)
+
+```{r}
+ggplot(pacers25, aes(x = Ht, y=Player, fill = Pos)) +
+  geom_dotplot() +
+  scale_fill_brewer(palette = "Set2") +
+  labs(
+    x = "Height (inches)",        # label for x-axis
+    y = "Name",        # label for y-axis
+    fill = "Pos"       # label for the legend
+  )
+```
+
+### (e)
+
+```{r}
+ggplot(pacers25, aes(x = Ht, y=Player, fill = Pos)) +
+  geom_dotplot() +
+  scale_fill_brewer(palette = "Set2") +
+  labs(
+    x = "Height (inches)",        # label for x-axis
+    y = "Name",        # label for y-axis
+    fill = "Pos"       # label for the legend
+  )+
+  annotate("text", x = 84, y = 2, label = "Hongxi Li", color = "darkolivegreen4", size = 5)
+```
+
